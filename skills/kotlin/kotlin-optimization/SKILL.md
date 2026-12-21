@@ -1,6 +1,6 @@
 ---
 name: kotlin-optimization
-description: Write lean, allocation-aware, modern Kotlin in any Kotlin, Android, KMP or backend project. Use for any Kotlin code written or reviewed: no intermediate collections, no useless allocation, boxing or code, pre-sized builders, and the newest Kotlin features the project's version supports, chosen only when they are at least as efficient. Not for coroutine architecture (see kotlin-coroutines).
+description: "Write lean, allocation-aware, modern Kotlin in any Kotlin, Android, KMP or backend project. Use for any Kotlin code written or reviewed: no intermediate collections, no useless allocation, boxing or code, pre-sized builders, and the newest Kotlin features the project's version supports, chosen only when they are at least as efficient. Not for coroutine architecture (see kotlin-coroutines)."
 license: Apache-2.0
 metadata:
   author: sirambd

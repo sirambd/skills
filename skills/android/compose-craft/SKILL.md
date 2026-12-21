@@ -1,6 +1,6 @@
 ---
 name: compose-craft
-description: Structure and write Jetpack Compose and Compose Multiplatform UI so nothing recomposes, relayouts or redraws for no reason. Use for any new or modified composable, screen, design-system component or preview in an Android or KMP project: Route plus private Content, one component per file with co-located previews, grouped design-system files, callbacks down, deferred state reads to the nearest scope that needs them. Complements Google's jetpack-compose-performance skill.
+description: "Structure and write Jetpack Compose and Compose Multiplatform UI so nothing recomposes, relayouts or redraws for no reason. Use for any new or modified composable, screen, design-system component or preview in an Android or KMP project: Route plus private Content, one component per file with co-located previews, grouped design-system files, callbacks down, deferred state reads to the nearest scope that needs them. Complements Google's jetpack-compose-performance skill."
 license: Apache-2.0
 metadata:
   author: sirambd

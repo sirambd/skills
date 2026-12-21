@@ -1,6 +1,6 @@
 ---
 name: offline-first-sync
-description: Local-first data layer rules for Android and KMP apps: local database (Room, SQLDelight) as the observable source of truth, remote fetch and realtime reconciliation, pending first emission versus empty, distinct offline / auth / backend error states, foreground resume and session restore, account switches. Use when building or reviewing repositories, sync managers, realtime listeners, lifecycle refresh or loading/empty/error UI states.
+description: "Local-first data layer rules for Android and KMP apps: local database (Room, SQLDelight) as the observable source of truth, remote fetch and realtime reconciliation, pending first emission versus empty, distinct offline / auth / backend error states, foreground resume and session restore, account switches. Use when building or reviewing repositories, sync managers, realtime listeners, lifecycle refresh or loading/empty/error UI states."
 license: Apache-2.0
 metadata:
   author: sirambd

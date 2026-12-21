@@ -1,6 +1,6 @@
 ---
 name: kotlin-code-quality
-description: Source organization, visibility, imports, testability and release-readiness rules for any Kotlin, Android or KMP codebase. Use when adding files, refactoring, cleaning up, preparing a maintenance or release PR, or reviewing structure. Not for performance details (kotlin-optimization) or Compose structure (compose-craft).
+description: "Source organization, visibility, imports, testability and release-readiness rules for any Kotlin, Android or KMP codebase. Use when adding files, refactoring, cleaning up, preparing a maintenance or release PR, or reviewing structure. Not for performance details (kotlin-optimization) or Compose structure (compose-craft)."
 license: Apache-2.0
 metadata:
   author: sirambd

@@ -1,6 +1,6 @@
 ---
 name: kotlin-coroutines
-description: Write, review and fix Kotlin coroutines and Flow code in any Kotlin, Android or KMP project. Use for scopes, launch/async, suspend APIs, cancellation, exceptions, dispatchers, Flow/StateFlow/SharedFlow, channels, callback bridges, Compose/lifecycle collection and coroutine tests. Adapts to the project's Kotlin and kotlinx.coroutines versions. Not for build setup or non-concurrent Kotlin style (see kotlin-optimization).
+description: "Write, review and fix Kotlin coroutines and Flow code in any Kotlin, Android or KMP project. Use for scopes, launch/async, suspend APIs, cancellation, exceptions, dispatchers, Flow/StateFlow/SharedFlow, channels, callback bridges, Compose/lifecycle collection and coroutine tests. Adapts to the project's Kotlin and kotlinx.coroutines versions. Not for build setup or non-concurrent Kotlin style (see kotlin-optimization)."
 license: Apache-2.0
 metadata:
   author: sirambd
