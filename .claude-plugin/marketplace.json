@@ -1,0 +1,33 @@
+{
+  "name": "sirambd-skills",
+  "owner": {
+    "name": "sirambd"
+  },
+  "metadata": {
+    "description": "Generic agent skills for Kotlin, Android and Kotlin Multiplatform projects.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "kotlin",
+      "description": "Kotlin coroutines, lean modern Kotlin and code quality for any Kotlin, Android or KMP project.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/kotlin/kotlin-coroutines",
+        "./skills/kotlin/kotlin-optimization",
+        "./skills/kotlin/kotlin-code-quality"
+      ]
+    },
+    {
+      "name": "android",
+      "description": "Compose craft and offline-first sync for Android and KMP, complementing Google's Android skills.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/android/compose-craft",
+        "./skills/android/offline-first-sync"
+      ]
+    }
+  ]
+}
