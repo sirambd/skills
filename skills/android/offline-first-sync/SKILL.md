@@ -46,7 +46,7 @@ sealed interface ListState<out T> {
     data object Pending : ListState<Nothing>
     data class Ready<T>(val items: List<T>) : ListState<T>
 }
-data class ScreenState(val list: ListState<Order>, val sync: SyncStatus)
+data class ScreenState(val list: ListState<Item>, val sync: SyncStatus)
 ```
 
 ## 3. Errors are different states

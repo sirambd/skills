@@ -58,7 +58,7 @@ suspend fun refreshAll(sources: List<Source>): Int = supervisorScope {
   scope, use `scope.coroutineContext.job.cancelChildren()`.
 - `MainScope()` (KMP presenters, iOS wrappers) must be cancelled in the owner's `onCleared` /
   `deinit` / `close`.
-- Name long-lived coroutines (`CoroutineName("orders-sync")`) for debugging; it costs one context
+- Name long-lived coroutines (`CoroutineName("feed-sync")`) for debugging; it costs one context
   element, so do not name every short call.
 
 ## Fire-and-forget guard

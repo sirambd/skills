@@ -18,7 +18,7 @@ skill. This skill complements `kotlin-optimization` and `kotlin-coroutines`.
 
 - **One top-level class, interface, enum or data model per file**, named after it. Small private
   helpers used only by that declaration stay in the same file.
-- Feature-first packages (`feature/orders/list`, `feature/orders/detail`), not layer-first
+- Feature-first packages (`feature/articles/list`, `feature/articles/detail`), not layer-first
   (`ui/`, `viewmodels/`, `models/` holding every feature).
 - File-local constants and helpers live with their only owner; move them only when a second file
   really needs them.
@@ -48,8 +48,8 @@ skill. This skill complements `kotlin-optimization` and `kotlin-coroutines`.
 
 ## 4. Small, pure, testable
 
-- Business decisions are top-level pure functions (`primaryActionFor(status, role)`,
-  `groupOrders(orders, mode)`), tested with `kotlin.test` in `commonTest` (or `test` on JVM).
+- Business decisions are top-level pure functions (`nextStepFor(status, role)`,
+  `groupByDay(events, timeZone)`), tested with `kotlin.test` in `commonTest` (or `test` on JVM).
 - ViewModels and repositories receive their dependencies through the constructor; fakes over mocks
   for repositories.
 - A style-only PR never changes behavior, SQL, permissions or domain transitions.

@@ -21,7 +21,8 @@ Domains are technology families: `kotlin`, `android` (Android and KMP app code),
 
 ## Rules for a skill
 
-- Generic: no project name, package, business rule or credential. Project-specific rules belong in
+- Generic: no reference to any of my apps (name, package, module, screen, business domain or
+  workflow), no credential. Examples use neutral domains (articles, items, users). Project-specific rules belong in
   the project's own `AGENTS.md`.
 - Version-aware: a skill starts by reading the project's versions and only uses what they support;
   it names the versions it was verified against and tells the agent to read the official changelog

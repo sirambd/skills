@@ -38,10 +38,10 @@ Every screen has exactly two top-level composables in `XxxScreen.kt`:
 
 ```kotlin
 @Composable
-fun OrderDetailScreen(orderId: String, onBack: () -> Unit, viewModel: OrderDetailViewModel = viewModel(key = orderId) { ... }) {
+fun ArticleDetailScreen(articleId: String, onBack: () -> Unit, viewModel: ArticleDetailViewModel = viewModel(key = articleId) { ... }) {
     val state = viewModel.state.collectAsStateWithLifecycle()      // kept as State, no `by`
     val actions = viewModel.actions.collectAsStateWithLifecycle()
-    OrderDetailContent(
+    ArticleDetailContent(
         state = { state.value },
         actionState = { actions.value },
         onPrimary = viewModel::onPrimary,                             // stable method reference
@@ -50,8 +50,8 @@ fun OrderDetailScreen(orderId: String, onBack: () -> Unit, viewModel: OrderDetai
 }
 
 @Composable
-private fun OrderDetailContent(
-    state: () -> OrderDetailState,
+private fun ArticleDetailContent(
+    state: () -> ArticleDetailState,
     actionState: () -> ActionState,
     onPrimary: (Action) -> Unit,
     onBack: () -> Unit,
@@ -69,21 +69,21 @@ private fun OrderDetailContent(
 ## 2. Cut the Content into small logical pieces
 
 - `Content` only assembles: Scaffold, top bar, bottom bar, body. Each logical part (header, filter
-  row, status card, line card, dialog, empty state) is its own composable.
+  row, header, comment card, dialog, empty state) is its own composable.
 - **One component per file, with its previews at the bottom of that same file** (light and dark at
   least; phone and tablet for screens). Private preview helpers and fixtures live there too. No
   standalone `*Preview.kt` / `*Previews.kt` files.
 - Package layout, one `ui` package per screen:
 
   ```text
-  feature/orders/detail/
-      OrderDetailScreen.kt       Screen + private Content + screen previews
-      OrderDetailViewModel.kt
-      OrderDetailState.kt        state classes, one concept per file
+  feature/articles/detail/
+      ArticleDetailScreen.kt     Screen + private Content + screen previews
+      ArticleDetailViewModel.kt
+      ArticleDetailState.kt      state classes, one concept per file
       components/
-          OrderStatusCard.kt     component + previews
+          ArticleHeader.kt       component + previews
           CategoryFilterRow.kt
-          OrderLineCard.kt
+          CommentCard.kt
   ```
 
 - A screen's components stay `internal` to its feature. Do not move them to the design system
@@ -105,10 +105,10 @@ dialogs, badges, headers, empty states, inputs.
 
 ## 4. State down, events up
 
-- A child receives the smallest value it needs (`status: Status`, not the whole order) and reports
+- A child receives the smallest value it needs (`status: Status`, not the whole article) and reports
   intents through callbacks (`onSelect: (String?) -> Unit`).
 - Never pass a ViewModel, a repository, a `Flow` or a `MutableState` to a child.
-- In lazy items, build the per-item lambda from a stable callback: `onStep = { delta -> onStep(line.id, delta) }`.
+- In lazy items, build the per-item lambda from a stable callback: `onLike = { onLike(comment.id) }`.
 - Hoist only what a parent must know. Local UI state (menu open, focus, text being typed) stays in
   the component that owns it, so it recomposes alone. Saveable UI state uses `rememberSaveable`.
 
@@ -147,7 +147,7 @@ change. This applies to discrete state (filter, selection, tab) as much as to an
 ## 7. Lazy layouts
 
 - Always `key = { stable id }` and a `contentType`. Keys are unique across the whole list: prefix
-  composite keys (`"section:$orderId:$categoryId"`).
+  composite keys (`"section:$articleId:$categoryId"`).
 - `itemsIndexed` instead of `indexOfFirst` inside items.
 - `LazyVerticalGrid(GridCells.Adaptive(minSize))` with full-span headers when cards can sit side by
   side: one column on phones, more on tablets, same code.
