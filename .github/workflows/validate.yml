@@ -1,0 +1,23 @@
+name: Validate skills
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - run: python scripts/validate.py
+      - name: Install script smoke test
+        run: |
+          target="$(mktemp -d)"
+          scripts/install.sh --project "$target"
+          test -f "$target/.agents/skills/kotlin-coroutines/SKILL.md"
+          test -f "$target/.claude/skills/kotlin-coroutines/SKILL.md"
