@@ -30,7 +30,7 @@ JetBrains' [Kotlin/kotlin-agent-skills](https://github.com/Kotlin/kotlin-agent-s
 
 | Skill | Use it for |
 |---|---|
-| [compose-craft](skills/android/compose-craft/SKILL.md) | Jetpack Compose and Compose Multiplatform structure: Route + private Content, one component per file with co-located previews, grouped design system, deferred state reads, phase skipping. |
+| [compose-craft](skills/android/compose-craft/SKILL.md) | Jetpack Compose and Compose Multiplatform structure: Screen + private Content, one component per file with co-located previews, grouped design system, deferred state reads, phase skipping. |
 | [offline-first-sync](skills/android/offline-first-sync/SKILL.md) | Local database as source of truth, remote and realtime reconciliation, pending vs empty, offline / auth / backend error states, foreground session restore, account switches. |
 
 ### Coming next

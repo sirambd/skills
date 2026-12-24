@@ -1,6 +1,6 @@
 ---
 name: compose-craft
-description: "Structure and write Jetpack Compose and Compose Multiplatform UI so nothing recomposes, relayouts or redraws for no reason. Use for any new or modified composable, screen, design-system component or preview in an Android or KMP project: Route plus private Content, one component per file with co-located previews, grouped design-system files, callbacks down, deferred state reads to the nearest scope that needs them. Complements Google's jetpack-compose-performance skill."
+description: "Structure and write Jetpack Compose and Compose Multiplatform UI so nothing recomposes, relayouts or redraws for no reason. Use for any new or modified composable, screen, design-system component or preview in an Android or KMP project: Screen plus private Content, one component per file with co-located previews, grouped design-system files, callbacks down, deferred state reads to the nearest scope that needs them. Complements Google's jetpack-compose-performance skill."
 license: Apache-2.0
 metadata:
   author: sirambd
@@ -34,11 +34,11 @@ The rule behind every section: **no useless recomposition, no useless phase.**
 
 ## 1. Screen anatomy
 
-Every screen has exactly two top-level composables in `XxxRoute.kt`:
+Every screen has exactly two top-level composables in `XxxScreen.kt`:
 
 ```kotlin
 @Composable
-fun OrderDetailRoute(orderId: String, onBack: () -> Unit, viewModel: OrderDetailViewModel = viewModel(key = orderId) { ... }) {
+fun OrderDetailScreen(orderId: String, onBack: () -> Unit, viewModel: OrderDetailViewModel = viewModel(key = orderId) { ... }) {
     val state = viewModel.state.collectAsStateWithLifecycle()      // kept as State, no `by`
     val actions = viewModel.actions.collectAsStateWithLifecycle()
     OrderDetailContent(
@@ -58,7 +58,9 @@ private fun OrderDetailContent(
 ) { /* Scaffold + parts */ }
 ```
 
-- The Route is the only place that knows the ViewModel. It collects, then forwards **providers**
+- `XxxScreen` is the public entry point that navigation calls; no extra `XxxRoute` wrapper. The
+  stateless part is `XxxContent`, so the two names never collide.
+- The Screen is the only place that knows the ViewModel. It collects, then forwards **providers**
   and method references. It never reads a value only to forward it.
 - `Content` is `private`, takes plain state or providers plus callbacks, and is what previews
   render. Previews never build a ViewModel, a repository or a database.
@@ -75,7 +77,7 @@ private fun OrderDetailContent(
 
   ```text
   feature/orders/detail/
-      OrderDetailRoute.kt        Route + private Content + screen previews
+      OrderDetailScreen.kt       Screen + private Content + screen previews
       OrderDetailViewModel.kt
       OrderDetailState.kt        state classes, one concept per file
       components/
@@ -113,13 +115,13 @@ dialogs, badges, headers, empty states, inputs.
 ## 5. Read state in the nearest scope that needs it
 
 Writing `selected = selectedId == item.id` reads `selectedId` **in the scope that evaluates the
-expression**. If that is the Route, the Route, the Content and everything between recompose on each
+expression**. If that is the Screen, the Screen, the Content and everything between recompose on each
 change. This applies to discrete state (filter, selection, tab) as much as to animation and scroll.
 
 - Pass `() -> T` providers down; resolve them in the **nearest common parent** of the composables
   that need the value, then pass plain values below it. Example: `CategoryFilterRow(selectedId: () -> String?)`
   reads once and gives each chip `selected: Boolean`. A tap recomposes the row and the two chips
-  that changed, not the Route, the Scaffold or the grid.
+  that changed, not the Screen, the Scaffold or the grid.
 - A leaf that needs the value **in composition** (text, icon shown or not) takes a plain value. A
   leaf that only needs it in layout or draw takes a provider and reads it there.
 - Reading state in a `LazyColumn` / `LazyVerticalGrid` DSL block (before `item` calls) runs in the
@@ -170,10 +172,10 @@ constrain reading width (`widthIn(max = ...)`) and let grids take extra columns.
 
 ## 10. Checklist before a PR
 
-- [ ] Route + private Content; previews render Content with fake state.
+- [ ] Screen + private Content; previews render Content with fake state.
 - [ ] One component per file, previews at the bottom of the same file (light + dark).
-- [ ] No ViewModel, repository, Flow or MutableState below the Route.
-- [ ] No state read in a Route or Content only to forward it: providers down to the nearest scope.
+- [ ] No ViewModel, repository, Flow or MutableState below the Screen.
+- [ ] No state read in a Screen or Content only to forward it: providers down to the nearest scope.
 - [ ] Fast-changing values read in layout or draw lambdas.
 - [ ] Lazy items keyed and typed, no index lookups in items.
 - [ ] Shared component only if it is a design-system primitive, in its family file.
