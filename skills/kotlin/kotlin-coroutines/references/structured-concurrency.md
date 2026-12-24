@@ -22,6 +22,53 @@ val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Default + CoroutineN
 Classes receive it as a constructor parameter (`private val scope: CoroutineScope`). They never
 build their own `CoroutineScope(...)` inline.
 
+## GlobalScope: the legitimate cases
+
+`GlobalScope` is a delicate API (`@DelicateCoroutinesApi`), not a forbidden one. It has no job, no
+dispatcher and no exception handler: nothing cancels its coroutines, nothing reports their errors
+(an uncaught exception crashes Android, Native and JS), and tests cannot control it. Hard-coded in a
+class, it also hard-codes dispatchers and makes the code untestable. Two uses are legitimate:
+
+1. **A top-level process that must live as long as the application** (statistics reporter,
+   heartbeat, process-wide listener). The
+   [kotlinx.coroutines docs](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-global-scope/#legitimate-use-cases)
+   allow it with an explicit opt-in and a handler:
+
+   ```kotlin
+   // Started once at the composition root; must stay active for the whole process.
+   @OptIn(DelicateCoroutinesApi::class)
+   val statisticsReporter: Job = GlobalScope.launch(CoroutineExceptionHandler { _, e -> logFatal(e) }) {
+       while (true) {
+           delay(1.seconds)
+           logStatistics()
+       }
+   }
+   ```
+
+   Even here, an application scope (below) is usually better when the app has one: it carries the
+   dispatcher, handler and name once for every app-lifetime coroutine, and tests can replace it.
+
+2. **The default value of an injected external scope**, as the
+   [Android best practices](https://developer.android.com/kotlin/coroutines/coroutines-best-practices)
+   show. The class never names `GlobalScope` in its body; production wiring passes the app scope
+   and tests pass `backgroundScope`:
+
+   ```kotlin
+   class ArticlesRepository(
+       private val dataSource: ArticlesDataSource,
+       private val externalScope: CoroutineScope = GlobalScope,
+   ) {
+       // Bookmarking must finish even if the user leaves the screen.
+       suspend fun bookmark(article: Article) {
+           externalScope.launch { dataSource.bookmark(article) }.join()
+       }
+   }
+   ```
+
+Never use it for work tied to a screen, a request, a user session or any entity that can end:
+that work must be cancelled with its owner. Never `GlobalScope.launch` from a `suspend fun` to
+"fire and forget", and never in a library's public API.
+
 ## Builders
 
 ```kotlin

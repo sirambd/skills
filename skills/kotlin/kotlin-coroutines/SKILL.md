@@ -35,9 +35,12 @@ not need.
 
 ## 1. Hard rules (never break)
 
-1. **No `GlobalScope`**, no ad-hoc `CoroutineScope(Dispatchers.X)` in a class. Work is owned by a
-   suspending caller, a framework scope (`viewModelScope`, `lifecycleScope`, `rememberCoroutineScope`,
-   `LaunchedEffect`), or an **injected** scope with a documented lifetime.
+1. **No hard-coded `GlobalScope`** in a class, no ad-hoc `CoroutineScope(Dispatchers.X)` in a class.
+   Work is owned by a suspending caller, a framework scope (`viewModelScope`, `lifecycleScope`,
+   `rememberCoroutineScope`, `LaunchedEffect`), or an **injected** scope with a documented lifetime.
+   `GlobalScope` (`@DelicateCoroutinesApi`) is legitimate only for a top-level process that lives as
+   long as the application, or as the default value of an injected external scope; see
+   [structured-concurrency.md](references/structured-concurrency.md#globalscope-the-legitimate-cases).
 2. **Suspend functions do not leak work**: children run inside `coroutineScope { }` /
    `supervisorScope { }`. Launching into an outside scope from a `suspend fun` is allowed only when
    the work must outlive the caller, and is then named and commented.
@@ -67,6 +70,7 @@ not need.
 | Independent children, failures isolated | `supervisorScope { }` + handle each child's error |
 | Fire-and-forget from UI | `viewModelScope.launch { }` with a double-tap guard in state |
 | Work that outlives the screen | injected application scope, documented |
+| App-lifetime background process (metrics, heartbeat) | app scope at the composition root, or `GlobalScope` with opt-in + handler |
 | Switch to blocking I/O | `withContext(ioDispatcher) { }` (injected) |
 | CPU-heavy transform | `withContext(Dispatchers.Default)` when measured as material |
 | Bound concurrency | `dispatcher.limitedParallelism(n)` (stable since 1.9) or `Semaphore(n)` |
